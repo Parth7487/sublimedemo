@@ -1,0 +1,122 @@
+@import '../../../styles/core';
+
+.root {
+  font-size: var(--size-sm);
+  line-height: calc(var(--size-em) - 2px);
+  height: 100vh;
+  padding-top: 1em;
+  position: sticky;
+  bottom: 0;
+  &.dark {
+    // background-color: var(--black);
+    color: var(--white);
+  }
+  &.light {
+    // background-color: var(--white);
+    color: var(--black);
+  }
+}
+
+.textBasic {
+  font-size: var(--size-lg);
+  line-height: var(--size-xl);
+}
+
+.textAnimation {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  
+  h3 {
+    font-size: 14vw;
+  }
+}
+
+.containerFlex {
+  height: 100%;
+  @include md-down {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+}
+
+.gridFlex {
+  position: relative;
+  height: 100%;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include md-down {
+    padding-right: var(--grid-gap);
+    padding-left: var(--grid-gap);
+  }
+}
+
+.socialMedia {
+  line-height: var(--size-md);
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding-top: 0em;
+  padding-bottom: 1em;
+  left: 0;
+  margin: 0;
+  padding-right: var(--grid-gap);
+  padding-left: var(--grid-gap);
+  overflow: hidden;
+
+  .border {
+    position: absolute;
+    width: 100%;
+    top: 0px;
+    height: 1px;
+    background: black;
+    left: 0;
+  }
+  .textBasic {
+    font-size: var(--size-md);
+  }
+  .item {
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg {
+        margin-right: 10px;
+      }
+      span {
+        @include md-down {
+          display: none;
+        }
+      }
+    }
+  }
+
+  @include md-down {
+    padding-top: 1em;
+  }
+}
+
+.canvasFoot {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0px;
+  z-index: -1;
+}
+
+.blurBackdrop {
+  position: absolute;
+  z-index: 1;
+  height: 100vh;
+  width: 100%;
+  background: #ffffff59;
+  top: 0px;
+  backdrop-filter: blur(8px);
+}
